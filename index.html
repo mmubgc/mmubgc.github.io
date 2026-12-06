@@ -593,6 +593,19 @@
                 font-weight: bold;
             }
 
+            /* ================= 第四屆麻將賽 ================= */
+            .mj-flow { display: flex; flex-direction: column; gap: 8px; border-left: 5px solid #000; padding-left: 15px; margin-bottom: 10px; }
+            .mj-step { display: flex; gap: 12px; align-items: center; background: #fff; border: 2px solid #000; box-shadow: 3px 3px 0 #000; padding: 8px 12px; position: relative; }
+            .mj-step::before { content: ''; position: absolute; left: -26px; width: 14px; height: 14px; border: 3px solid #000; border-radius: 50%; background: #fff; }
+            .mj-step b { min-width: 105px; }
+            .mj-step.game { background: var(--secondary); }
+            .mj-step.done { opacity: 0.5; }
+            .mj-step.now { background: var(--primary); transform: translateX(6px); }
+            .mj-step.now::before { background: var(--primary); animation: mjblink 1s steps(2) infinite; }
+            .mj-step.now span::after { content: ' ◀ 進行中'; font-weight: 900; }
+            @keyframes mjblink { 50% { opacity: 0; } }
+            .mj-rounds { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; margin-top: 15px; }
+
             .role-score-table {
                 width: 100%;
                 border-collapse: collapse;
@@ -1871,7 +1884,18 @@
     🀄 牌種：16張正花正字台灣麻將
 </div>
 
-<h4 style="background: var(--accent); display: inline-block; padding: 5px 12px; border: 2px solid #000; margin-bottom: 5px;">🏆 賽事流程與晉級資格</h4>
+<h4 style="background: var(--accent); display: inline-block; padding: 5px 12px; border: 2px solid #000; margin-bottom: 10px;">二、當日流程</h4>
+<div class="mj-flow" id="mj-flow">
+    <div class="mj-step" data-start="19:00" data-end="19:20"><b>19:00–19:20</b><span>參賽者入場簽到</span></div>
+    <div class="mj-step" data-start="19:20" data-end="19:30"><b>19:20–19:30</b><span>宣讀規則</span></div>
+    <div class="mj-step game" data-start="19:30" data-end="20:30"><b>19:30–20:30</b><span>🀄 第一場比賽</span></div>
+    <div class="mj-step" data-start="20:30" data-end="21:15"><b>20:30–21:15</b><span>全員大會</span></div>
+    <div class="mj-step game" data-start="21:15" data-end="22:15"><b>21:15–22:15</b><span>🀄 第二場比賽</span></div>
+    <div class="mj-step" data-start="22:15" data-end="22:30"><b>22:15–22:30</b><span>🏆 頒獎＋拍大合照</span></div>
+    <div class="mj-step" data-start="22:30" data-end="23:30"><b>22:30–23:30</b><span>🎲 自由遊玩</span></div>
+</div>
+
+<h4 style="background: var(--accent); display: inline-block; padding: 5px 12px; border: 2px solid #000; margin-bottom: 10px; margin-top: 20px;">三、賽制</h4>
 <table class="tourney-table">
     <thead>
         <tr>
@@ -1883,18 +1907,45 @@
     <tbody>
         <tr>
             <td><strong>32 人</strong></td>
-            <td>各桌取前2名 ➔ 各桌取第1名 ➔ 前4名依總分數排名</td>
+            <td>第一場 8 桌，各桌取前 2 名 ➔ 第二場 16 人分 A–D 4 桌 ➔ 前 4 名依總分數排名</td>
             <td>冠軍、亞軍、季軍、殿軍</td>
         </tr>
         <tr>
             <td><strong>除32外人數</strong></td>
-            <td>所有人打兩將前4名依總分數排名</td>
+            <td>所有人打兩將，前 4 名依總分數排名</td>
             <td>冠軍、亞軍、季軍、殿軍</td>
         </tr>
     </tbody>
 </table>
 
-<h4 style="background: var(--accent); display: inline-block; padding: 5px 12px; border: 2px solid #000; margin-bottom: 10px; margin-top: 20px;">三、積分規則</h4>
+<div class="mj-rounds">
+    <div class="board-card">
+        <h4>第一場・不抽風位</h4>
+        <p style="margin: 6px 0;">🎫 現場<strong>抽取號碼牌</strong>，按號碼牌上的位置入座。</p>
+        <p style="margin: 6px 0;">🎲 由號碼牌 <strong>1・5・9・13・17・21・25・29 號</strong>（4n+1）<strong>擲骰決定莊家</strong>。</p>
+    </div>
+    <div class="board-card">
+        <h4>第二場・要抽風位</h4>
+        <p style="margin: 6px 0;">🧭 各桌取前 2 名晉級，依下表重新分桌。</p>
+        <p style="margin: 6px 0;">🀀 入座時<strong>抽風位</strong>：由第一場在 <strong>1／2／3／4 桌</strong>的選手先抽，<strong>順時鐘</strong>依序抽。</p>
+    </div>
+</div>
+
+<h4 style="background: var(--secondary); display: inline-block; padding: 5px 12px; border: 2px solid #000; margin: 10px 0;">🧭 第二場分桌表</h4>
+<table class="tourney-table">
+    <thead>
+        <tr><th style="width: 18%;">第二場</th><th>第一名來自</th><th>第二名來自</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>A 桌</strong></td><td>1 桌、5 桌</td><td>3 桌、7 桌</td></tr>
+        <tr><td><strong>B 桌</strong></td><td>2 桌、6 桌</td><td>4 桌、8 桌</td></tr>
+        <tr><td><strong>C 桌</strong></td><td>3 桌、7 桌</td><td>1 桌、5 桌</td></tr>
+        <tr><td><strong>D 桌</strong></td><td>4 桌、8 桌</td><td>2 桌、6 桌</td></tr>
+    </tbody>
+</table>
+
+
+<h4 style="background: var(--accent); display: inline-block; padding: 5px 12px; border: 2px solid #000; margin-bottom: 10px; margin-top: 20px;">四、積分規則</h4>
 <div style="background: var(--primary); border: 2px solid #000; padding: 12px 15px; margin-bottom: 20px; box-shadow: 3px 3px 0px #000; font-weight: bold; color: #000;">
     💰 計分基準：每人以 <strong>10,000 分（100,00分）</strong> 為基礎分，<strong>底為 300 分</strong>，<strong>每台為 100 分</strong>。
 </div>
@@ -2042,6 +2093,13 @@
     • 獲獎名額：冠軍、亞軍、季軍、殿軍<br>
     • 特殊規定：無七搶一，嚴守過水與行牌規範
 </div>
+<div style="background: var(--accent); border: 2px solid #000; padding: 10px; margin-top: 15px; font-size: 0.9rem; box-shadow: 3px 3px 0 #000;">
+    <strong>🧭 賽制一覽：</strong><br>
+    • 第一場：抽號碼牌入座，不抽風位，由 4n+1 號（1・5・9…29 號）擲骰定莊<br>
+    • 晉級：8 桌各取前 2 名，共 16 人<br>
+    • 第二場：A–D 4 桌，抽風位（原 1–4 桌先抽，順時鐘）<br>
+    • 排名：前 4 名依總分數
+</div>
 `
                 }
             };
@@ -2054,6 +2112,7 @@
                 <h3 style="border-bottom: 3px solid #000; padding-bottom:10px; margin-top:0;">${data.sideTitle}</h3>
                 ${data.sideContent}
             `;
+                if (val === '4' && window.initMahjong) window.initMahjong();
             }
 
             // ================= 桌遊清單資料庫 (因長度限制此處略去完整 182 筆資料，請保留原本陣列即可) =================
@@ -3837,6 +3896,29 @@
                     closeModal();
                 }
             }
-        </script>
+        
+        // ================= 第四屆麻將賽：流程標示、擲骰、分桌查詢 =================
+        ;(function () {
+            const EVENT_DAY = '2026-12-09';
+            let flowTimer;
+            function updateFlow() {
+                const steps = document.querySelectorAll('#mj-flow .mj-step');
+                if (!steps.length) return clearInterval(flowTimer);
+                const now = new Date();
+                const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+                const hm = now.toTimeString().slice(0, 5);
+                steps.forEach(st => {
+                    st.classList.toggle('done', today > EVENT_DAY || (today === EVENT_DAY && hm >= st.dataset.end));
+                    st.classList.toggle('now', today === EVENT_DAY && hm >= st.dataset.start && hm < st.dataset.end);
+                });
+            }
+            window.initMahjong = function () {
+                if (!document.getElementById('mj-flow')) return;
+                clearInterval(flowTimer); updateFlow(); flowTimer = setInterval(updateFlow, 30000);
+            };
+            const sel = document.getElementById('activity-selector');
+            if (sel && sel.value === '4') window.initMahjong();
+        })();
+    </script>
     </body>
 </html>
